@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
+import { ThemeFavicon } from "@/components/ThemeFavicon";
 import {
   AUTHOR_HANDLE,
   AUTHOR_LINKS,
@@ -24,12 +25,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
-  },
-  icons: {
-    icon: [
-      { url: "/icon-light.svg?v=4", type: "image/svg+xml", media: "(prefers-color-scheme: light)", sizes: "any" },
-      { url: "/icon-dark.svg?v=4", type: "image/svg+xml", media: "(prefers-color-scheme: dark)", sizes: "any" },
-    ],
   },
   openGraph: {
     title: SITE_TITLE,
@@ -79,7 +74,7 @@ export default function RootLayout({
         <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","pending");setTimeout(function(){document.documentElement.removeAttribute("data-intro")},3700)}}catch(e){}`,
+            __html: `try{var d=document,f=d.createElement("link");f.rel="icon";f.type="image/svg+xml";f.sizes="any";f.setAttribute("data-sw-favicon","true");f.href=matchMedia("(prefers-color-scheme: dark)").matches?"/icon-dark.svg?v=5":"/icon-light.svg?v=5";d.head.appendChild(f);if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.documentElement.setAttribute("data-intro","pending");setTimeout(function(){d.documentElement.removeAttribute("data-intro")},3700)}}catch(e){}`,
           }}
         />
       </head>
@@ -88,6 +83,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <ThemeFavicon />
         <SiteShell>{children}</SiteShell>
         <Analytics />
         <SpeedInsights />
