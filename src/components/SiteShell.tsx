@@ -84,18 +84,20 @@ function SectionNavigation() {
       >
         {menuOpen ? "Close" : "Menu"}
       </button>
-      <nav aria-label="Main" id="section-nav">
-        {sections.map(({ id, label }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={activeId === id ? "location" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+      <div className="mobile-nav-shell" data-open={menuOpen}>
+        <nav aria-label="Main" id="section-nav">
+          {sections.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={activeId === id ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }
