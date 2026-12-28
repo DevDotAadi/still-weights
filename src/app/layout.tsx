@@ -2,18 +2,28 @@ import type { Metadata, Viewport } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
-
-const description = "Still Weights is an independent AI research initiative by Aditya Singh. Our first question is what a network’s weights can tell us about how it was trained.";
+import {
+  AUTHOR_HANDLE,
+  AUTHOR_LINKS,
+  AUTHOR_NAME,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: "#fbfbfb",
 };
 
 export const metadata: Metadata = {
-  title: { default: "Still Weights", template: "%s | Still Weights" },
-  description,
-  authors: [{ name: "Aditya Singh", url: "https://github.com/DevDotAadi" }],
-  metadataBase: new URL("https://stillweights.org"),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: AUTHOR_NAME, url: "https://github.com/DevDotAadi" }],
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
       { url: "/icon-light.svg?v=4", type: "image/svg+xml", media: "(prefers-color-scheme: light)", sizes: "any" },
@@ -21,12 +31,39 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Still Weights",
-    description,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     type: "website",
-    siteName: "Still Weights",
+    siteName: SITE_NAME,
   },
-  twitter: { card: "summary_large_image", creator: "@AdityasLogs", title: "Still Weights", description },
+  twitter: {
+    card: "summary_large_image",
+    creator: AUTHOR_HANDLE,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ResearchOrganization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      founder: { "@id": `${SITE_URL}/#author` },
+      sameAs: ["https://github.com/DevDotAadi/still-weights"],
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#author`,
+      name: AUTHOR_NAME,
+      sameAs: [...AUTHOR_LINKS],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -46,6 +83,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <SiteShell>{children}</SiteShell>
         <SpeedInsights />
       </body>

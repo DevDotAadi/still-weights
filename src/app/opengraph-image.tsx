@@ -1,9 +1,9 @@
-import { BrandMark } from "@/components/BrandMark";
 import { ImageResponse } from "next/og";
+import { BrandMark } from "@/components/BrandMark";
 
 export const runtime = "edge";
 
-export const alt = "Still Weights | What remains in a neural network after training ends?";
+export const alt = "Still Weights — Independent AI Research";
 export const size = {
   width: 1200,
   height: 630,
@@ -19,64 +19,40 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          alignItems: "center",
+          justifyContent: "center",
           backgroundColor: "#FBFBFB",
           color: "#0A0A0A",
+          fontFamily: "sans-serif",
           padding: "72px",
-          border: "1px solid #DEDDD7",
         }}
       >
+        <BrandMark size={76} />
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            fontSize: 22,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "#505050",
+            marginTop: "28px",
+            fontSize: "84px",
+            fontWeight: 500,
+            letterSpacing: "-0.045em",
+            lineHeight: 1,
+            color: "#0A0A0A",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}><BrandMark size={44} />Still Weights</div>
-          <span>Independent AI Research</span>
+          Still Weights
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div
-            style={{
-              fontSize: 64,
-              lineHeight: 1.05,
-              letterSpacing: "-0.03em",
-              fontFamily: "sans-serif",
-              maxWidth: "960px",
-            }}
-          >
-            What remains in a neural network after training ends?
-          </div>
-          <div
-            style={{
-              fontSize: 26,
-              color: "#505050",
-              maxWidth: "780px",
-              lineHeight: 1.45,
-            }}
-          >
-            stillweights.org
-          </div>
-        </div>
-
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderTop: "1px solid #DEDDD7",
-            paddingTop: "24px",
-            fontSize: 18,
-            color: "#505050",
+            marginTop: "24px",
+            fontSize: "26px",
+            fontWeight: 400,
+            letterSpacing: "-0.02em",
+            lineHeight: 1.35,
+            color: "#636363",
+            textAlign: "center",
+            maxWidth: "820px",
           }}
         >
-          <span>An AI research initiative by Aditya Singh</span>
-
+          What remains in a neural network after training ends?
         </div>
       </div>
     ),
