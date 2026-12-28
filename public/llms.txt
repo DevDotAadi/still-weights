@@ -1,0 +1,28 @@
+# Still Weights
+
+> Independent AI research initiative by Aditya Singh exploring what neural network weights reveal about training, representations, and model errors.
+
+## Overview
+
+Still Weights investigates the internal parameters of trained neural networks. The core question is: if training records disappeared, what could a network's weights tell us about the examples it learnt from and the mistakes it might make?
+
+Still Weights is at an early, exploratory stage. It has not published peer-reviewed papers, benchmark results, or open-source model weights yet.
+
+## Pages
+
+- Homepage: https://stillweights.org/
+- Foundational essay: https://stillweights.org/research/learning-in-weight-space
+
+## Foundational essay
+
+Title: Can we predict the mistakes a neural network will make just by looking at its weights?
+Subtitle: Learning in Weight Space · An essay by Aditya Singh
+Topics: Neural networks as data, weight-space learning, permutation symmetry, error comparison, model diagnostics, and the limits of model repair. Includes an interactive toy neural network diagram where every displayed weight updates the output directly.
+
+## Author
+
+Aditya Singh
+- X (Twitter): https://x.com/AdityasLogs
+- LinkedIn: https://www.linkedin.com/in/aditya-singh-b60a04362/
+- GitHub: https://github.com/DevDotAadi
+- Repository: https://github.com/DevDotAadi/still-weights

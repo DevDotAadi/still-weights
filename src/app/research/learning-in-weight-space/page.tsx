@@ -2,15 +2,56 @@ import { SevenPlate } from "@/components/visuals/SevenPlate";
 import { ReaderComparison } from "@/components/visuals/ReaderComparison";
 import type { Metadata } from "next";
 import { WeightNetwork } from "@/components/visuals/WeightNetwork";
+import { AUTHOR_HANDLE, AUTHOR_NAME, ESSAY_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const essayTitle = "Learning in Weight Space";
+const essayHeadline =
+  "Can we predict the mistakes a neural network will make just by looking at its weights?";
+const essayDescription =
+  "Can we predict the mistakes a neural network will make just by looking at its weights? An essay on weights as data, symmetry, and the limits of model repair.";
+const essayUrl = `${SITE_URL}${ESSAY_PATH}`;
 
 export const metadata: Metadata = {
-  title: "Learning in Weight Space",
-  description: "Can we predict the mistakes a neural network will make just by looking at its weights? An essay on weights as data, symmetry and the limits of model repair.",
+  title: essayTitle,
+  description: essayDescription,
+  alternates: {
+    canonical: ESSAY_PATH,
+  },
+  openGraph: {
+    title: `${essayTitle} | ${SITE_NAME}`,
+    description: essayDescription,
+    url: essayUrl,
+    type: "article",
+    siteName: SITE_NAME,
+    authors: [AUTHOR_NAME],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: AUTHOR_HANDLE,
+    title: `${essayTitle} | ${SITE_NAME}`,
+    description: essayDescription,
+  },
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: essayHeadline,
+  name: essayTitle,
+  description: essayDescription,
+  url: essayUrl,
+  author: { "@id": `${SITE_URL}/#author` },
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
 };
 
 export default function LearningInWeightSpacePage() {
   return (
     <article className="report">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <header>
         <SevenPlate />
         <h1 className="essay-h1">Can we predict the mistakes a neural network will make just by looking at its weights?</h1>
