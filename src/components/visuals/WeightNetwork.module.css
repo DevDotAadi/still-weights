@@ -1,0 +1,47 @@
+.figure {
+
+  color: var(--ink);
+  text-align: center;
+  font: .875rem/1.45 var(--font-sans);
+  letter-spacing: normal;
+}
+
+.figure svg { width: min(100%, 25rem); margin: .75rem auto; font: 17px var(--font-mono); text-anchor: middle; }
+.matrices, .controls { display: flex; align-items: center; justify-content: space-evenly; gap: .75rem; }
+.matrices { align-items: baseline; }
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: fit-content;
+  margin: .5rem auto 0;
+  padding: 2px 6px;
+  position: relative;
+  gap: 2px;
+  font: .9rem var(--font-mono);
+}
+.matrices > div + div .matrix { grid-template-columns: repeat(3, 1fr); }
+.matrix::before, .matrix::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  border: 1px solid;
+  border-right: 0;
+}
+.matrix::after { left: auto; right: 0; transform: rotate(180deg); }
+.matrix button { width: 2.5rem; height: 2.5rem; background: #eee; }
+.matrix button:hover { background: #ddd; }
+.matrix button[aria-pressed=true] { background: var(--selection); color: white; }
+.matrix button:focus-visible { outline-color: var(--ink); outline-offset: 1px; }
+.controls { margin: 1.25rem 0 .75rem; padding-block: .5rem; border-block: 1px solid var(--border); }
+.controls label { font-family: var(--font-mono); }
+.controls input { width: 44%; min-width: 0; height: 2rem; cursor: pointer; accent-color: var(--selection); }
+.figure output { display: block; font: .875rem/2 var(--font-mono); color: var(--body); }
+.figure output mark { background: var(--selection); color: white; padding: 2px; }
+.figure output span { white-space: nowrap; }
+@media (max-width: 420px) {
+  .figure output { font-size: .8125rem; }
+  .controls input { flex: 1; }
+  .matrices { gap: .5rem; font-size: .8125rem; }
+  .matrix button { width: clamp(2rem, 10vw, 2.5rem); }
+}

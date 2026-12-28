@@ -1,0 +1,25 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+
+# TypeScript incremental cache
+*.tsbuildinfo
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Python cache (for tools/render_plate.py)
+tools/__pycache__/
+*.pyc
+
+# Private design reference screenshots, measurements & drafts
+/.reference/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
