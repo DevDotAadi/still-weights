@@ -134,6 +134,7 @@ button { cursor: pointer; }
 }
 
 .mobile-brand, .menu-trigger { display: none; }
+.mobile-nav-shell { display: contents; }
 
 .sidebar nav {
   display: grid;
@@ -240,7 +241,7 @@ button { cursor: pointer; }
     justify-content: space-between;
     flex-wrap: wrap;
     padding-block: .85rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
     max-height: 100dvh;
     overflow-y: auto;
@@ -263,10 +264,35 @@ button { cursor: pointer; }
     letter-spacing: normal;
   }
   .sidebar :focus-visible { outline-offset: -1px; }
-  .sidebar nav {
+  .mobile-nav-shell {
     width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    margin-top: 0;
+    transition:
+      grid-template-rows 260ms cubic-bezier(.22, 1, .36, 1),
+      opacity 180ms ease,
+      margin-top 260ms cubic-bezier(.22, 1, .36, 1),
+      visibility 0s linear 260ms;
+  }
+  .mobile-nav-shell[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 1rem;
+    transition:
+      grid-template-rows 280ms cubic-bezier(.22, 1, .36, 1),
+      opacity 220ms ease 40ms,
+      margin-top 280ms cubic-bezier(.22, 1, .36, 1),
+      visibility 0s;
+  }
+  .mobile-nav-shell > nav {
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
     padding-left: 1rem;
-    margin-top: 1.25rem;
     gap: .25rem;
   }
   .sidebar nav a {
@@ -274,7 +300,6 @@ button { cursor: pointer; }
     align-items: center;
     min-height: 40px;
   }
-  .menu-trigger[aria-expanded="false"] + nav { display: none; }
   .essay-h1 { font-size: clamp(1.9rem, 7.9vw, 2.45rem); }
   .org-actions { gap: .5rem; }
   .btn-mono-primary, .btn-mono-secondary {
@@ -335,7 +360,11 @@ html[data-intro="pending"]::after {
 }
 
 .glossary-term {
-  cursor: help;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  text-underline-offset: .22em;
+  text-decoration-skip-ink: none;
   transition: color 150ms;
 }
 .glossary-term:hover, .glossary-term[aria-expanded="true"] {
@@ -345,7 +374,7 @@ html[data-intro="pending"]::after {
 
 .definition {
   position: fixed;
-  z-index: 3;
+  z-index: 30;
   width: min(16rem, 100vw - 40px);
   padding: .75rem .875rem;
   border: 1px solid var(--border);
