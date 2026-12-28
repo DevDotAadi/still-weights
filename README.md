@@ -11,7 +11,6 @@ Still Weights is an independent AI research initiative by [Aditya Singh](https:/
 - Next.js 15 (App Router) & React 19
 - TypeScript
 - Tailwind CSS v4
-- Framer Motion
 - Geist & Geist Mono (self-hosted under SIL OFL 1.1)
 
 ## Local development
