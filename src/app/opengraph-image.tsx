@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
-import { BrandMark } from "@/components/BrandMark";
+import { BRAND_MARK_BAR_HEIGHT, BRAND_MARK_ROWS } from "@/components/BrandMark";
 
 export const runtime = "edge";
 
-export const alt = "Still Weights — Independent AI Research";
+export const alt = "Still Weights";
 export const size = {
   width: 1200,
   height: 630,
@@ -18,41 +18,50 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#FBFBFB",
-          color: "#0A0A0A",
+          backgroundColor: "#0A0A0A",
+          color: "#FBFBFB",
           fontFamily: "sans-serif",
           padding: "72px",
         }}
       >
-        <BrandMark size={76} />
         <div
           style={{
-            marginTop: "28px",
-            fontSize: "84px",
-            fontWeight: 500,
-            letterSpacing: "-0.045em",
-            lineHeight: 1,
-            color: "#0A0A0A",
+            display: "flex",
+            alignItems: "center",
+            gap: "32px",
           }}
         >
-          Still Weights
-        </div>
-        <div
-          style={{
-            marginTop: "24px",
-            fontSize: "26px",
-            fontWeight: 400,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.35,
-            color: "#636363",
-            textAlign: "center",
-            maxWidth: "820px",
-          }}
-        >
-          What remains in a neural network after training ends?
+          <svg width="88" height="88" viewBox="0 0 100 100" fill="#FBFBFB">
+            {BRAND_MARK_ROWS.map((row) => (
+              <g key={row.y}>
+                <rect
+                  x={row.leftX}
+                  y={row.y}
+                  width={row.leftWidth}
+                  height={BRAND_MARK_BAR_HEIGHT}
+                />
+                <rect
+                  x={row.rightX}
+                  y={row.y}
+                  width={row.rightWidth}
+                  height={BRAND_MARK_BAR_HEIGHT}
+                />
+              </g>
+            ))}
+          </svg>
+          <div
+            style={{
+              fontSize: "108px",
+              fontWeight: 500,
+              letterSpacing: "-0.045em",
+              lineHeight: 1,
+              color: "#FBFBFB",
+            }}
+          >
+            Still Weights
+          </div>
         </div>
       </div>
     ),
